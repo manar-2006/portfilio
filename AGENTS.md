@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Keep all editable portfolio facts and media references in `src/data/portfolio.ts`; sections read this data so content can change without rewriting the presentation.
+- Use the index route for the explicitly requested single scrolling portfolio; section anchors remain in-page navigation, not separate pages.
+- Store uploaded portrait and certificate media as Lovable asset pointers, including PDF copies; this keeps binaries outside the repository.
+- Use Radix-backed design-system dialogs and tabs for accessible focus, keyboard navigation, and modal scroll locking.
+- Contact currently uses an encoded mailto fallback, never a delivery-success claim; future server delivery belongs in a TanStack Start server function, not an Edge Function.

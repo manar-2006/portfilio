@@ -15,7 +15,12 @@ import p05 from '@/assets/certificate-05.pdf.asset.json';
 import p06 from '@/assets/certificate-06.pdf.asset.json';
 import p07 from '@/assets/certificate-07.pdf.asset.json';
 import p08 from '@/assets/certificate-08.pdf.asset.json';
+import secretary from '@/assets/bytecraft-secretary.png.asset.json';
+import coordinator from '@/assets/bytecraft-coordinator.png.asset.json';
+import internshipPdf from '@/assets/solrus-internship.pdf.asset.json';
+import internshipImage from '@/assets/solrus-attestation.jpg.asset.json';
 export interface Certificate { id: string; title: string; institution: string; date: string; verify: string; image: string; pdf: string }
+export interface ProfessionalDocument { id: string; title: string; recipient: string; organization: string; position: string; season: string; date: string; image: string; file: string; filename: string; description: string; startDate: string; endDate: string }
 export interface Project { name: string; repository: string; image: string; description: string; technologies: string[]; contribution: string; demo: string }
 export interface Experience { title: string; organization: string; period: string; description: string }
 export interface SkillCategory { title: string; skills: string[] }
@@ -49,6 +54,14 @@ export const portfolio = {
  {id:'07',title:'Applied Machine Learning in Python',institution:'University of Michigan (Coursera)',date:'Sep 20, 2026',verify:'https://coursera.org/verify/6BSWBP6L1O8C',image:c07.url,pdf:p07.url},
  {id:'08',title:'Applied Plotting, Charting & Data Representation in Python',institution:'University of Michigan (Coursera)',date:'Sep 12, 2026',verify:'https://coursera.org/verify/EC3RBBO46K15',image:c08.url,pdf:p08.url},
  ] satisfies Certificate[],
+ leadershipCertificates: [
+  { id:'bytecraft-secretary', title:'Secretary Certificate', recipient:'Manar Nadji', organization:'ByteCraft Club', position:'Secretary', season:'Second semester of 2025–2026', date:'July 24, 2026', image:secretary.url, file:secretary.url, filename:'Manar_Nadji_ByteCraft_Secretary.webp', description:'Recognition of leadership, dedication, valuable contributions, commitment, teamwork, and positive impact on the club’s journey.', startDate:'', endDate:'' },
+  { id:'bytecraft-coordinator', title:'Coordinator Certificate', recipient:'Manar Nadji', organization:'ByteCraft Club', position:'Coordinator', season:'2025–2026', date:'July 24, 2026', image:coordinator.url, file:coordinator.url, filename:'Manar_Nadji_ByteCraft_Coordinator.webp', description:'Recognition of leadership, dedication, valuable contributions, commitment, teamwork, and positive impact on the club’s journey.', startDate:'', endDate:'' },
+ ] satisfies ProfessionalDocument[],
+ internshipAttestations: [
+  { id:'solrus-internship', title:'Attestation de Stage', recipient:'Manar Nadji', organization:'Solrus', position:'Développeuse Front-End', season:'', date:'November 10, 2026', image:internshipImage.url, file:internshipPdf.url, filename:'Attestation_de_stage_Manar_Nadji.pdf', description:'Successful completion of a Front-End internship, recognizing technical skills, initiative, and professional progress. Contribution to the development of a partner and donor relationship management platform.', startDate:'', endDate:'' },
+ ] satisfies ProfessionalDocument[],
+ documentsCopy: { coursera:'Coursera Certificates', leadership:'Leadership & Club Certificates', internships:'Internship Attestations', recipient:'Recipient', season:'Academic season', issueDate:'Issued', position:'Position', viewCertificate:'View Certificate', viewDocument:'View Document', download:'Download', downloadPdf:'Download PDF', unavailable:'This document is currently unavailable.', checking:'Checking document…', blankDates:'Start and end dates are not specified in the attestation.', imageFallback:'Document preview unavailable', allSkills:'All Skills' },
  courses: [{title:'MySQL',institution:'DataCamp'},...['Introduction to AI','Security Informatics','Computer Architecture','Electronics','Operations Research','Operating Systems'].map(title=>({title,institution:'ESTIN'}))],
  activities: [{title:'InnoByte2 — Hackathon',location:'Béjaïa',date:'May 2026'}],
  projects: [
@@ -64,3 +77,4 @@ export const portfolio = {
 export function createContactMailto(fields: {name:string;email:string;subject:string;message:string}) {
  return `mailto:${portfolio.personal.email}?subject=${encodeURIComponent(fields.subject)}&body=${encodeURIComponent(`Name: ${fields.name}\nEmail: ${fields.email}\n\n${fields.message}`)}`;
 }
+export function getAllSkills() { return [...new Set(portfolio.skills.flatMap(category=>category.skills))]; }

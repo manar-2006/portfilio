@@ -1,6 +1,6 @@
 # Manar Nadji — Personal Portfolio
 
-A dark, responsive personal portfolio featuring AI and Data Science education, technical interests, projects, experience, eight real certificates, and contact information. Built with React 19, TypeScript, TanStack Start, Vite, Tailwind CSS v4, Framer Motion, Lucide, and Radix-backed controls.
+A dark, responsive personal portfolio featuring AI and Data Science education, technical interests, projects, experience, eight Coursera certificates, two ByteCraft leadership certificates, one Solrus internship attestation, and contact information. Built with React 19, TypeScript, TanStack Start, Vite, Tailwind CSS v4, Framer Motion, Lucide, and Radix-backed controls.
 
 ## Run locally
 Install Node.js 22+ and Bun (or npm), then clone this repository and open its folder:
@@ -18,6 +18,13 @@ Copy an object in `projects` and change its name, repository, image, description
 
 ### Add or update a certificate
 Copy a certificate object; set a unique id, title, institution, date, verification URL, image, and optional PDF URL (leave pdf empty to omit its button). The initial eight certificates use rendered versions of your actual uploaded PDFs and retain the originals. Never add courses to the certificate list unless certified.
+
+### Add a leadership certificate or internship attestation
+Add a record to `leadershipCertificates` or `internshipAttestations` in `src/data/portfolio.ts`. Keep these distinct from `certificates` (Coursera). Each record has an id, title, recipient, organization, position, season, issue date, image preview, downloadable file URL, filename, description, and optional dates represented by empty strings. Uploaded media lives in `src/assets/` as Lovable asset pointers; import the pointer and use `.url`. When adding a PDF, upload both the original PDF and a rendered page thumbnail. The thumbnail opens in an accessible image dialog, with the original available through Open PDF and Download PDF. Image certificates download in the format stored by the asset service (WebP for the current ByteCraft files).
+
+Keep internship start/end dates empty if the attestation does not specify them. The uploaded Solrus document uses that issuer spelling, while the supplied experience remains Salrus, July 2026 – October 2026. Document download controls appear only after the file returns a valid PDF or image; unavailable files show a friendly status instead of a broken download.
+
+The Skills view defaults to All Skills with unique technology names; each specialization tab keeps its own supplied list. Courses and academic activities appear in their own group outside the three document categories.
 
 ### Images and CV
 The uploaded portrait is imported through `src/assets/profile.jpg.asset.json`; replace the media reference in `personal.profile` to change it. Additional image files can go in `public/images/`, or be uploaded through Lovable Assets with their generated `.asset.json` reference. Update data, not React files.

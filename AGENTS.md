@@ -35,3 +35,7 @@ use the editor.
 - Store uploaded portrait and certificate media as Lovable asset pointers, including PDF copies; this keeps binaries outside the repository.
 - Use Radix-backed design-system dialogs and tabs for accessible focus, keyboard navigation, and modal scroll locking.
 - Contact currently uses an encoded mailto fallback, never a delivery-success claim; future server delivery belongs in a TanStack Start server function, not an Edge Function.
+- Render document categories in the dedicated certificates module with independent data arrays; this prevents professional records from being counted as course certificates.
+- Preview PDF documents through stored page thumbnails and link to the original file only after media availability checks; this avoids unreliable embedded PDF behavior on mobile.
+- Derive the All Skills list from category data with duplicate names removed; this keeps the overview synchronized with editable specialization lists.
+- Use the shared hydration-safe reduced-motion hook for portfolio animation decisions; identical first-render values prevent server/client attribute mismatches.

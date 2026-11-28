@@ -39,3 +39,4 @@ use the editor.
 - Preview PDF documents through stored page thumbnails and link to the original file only after media availability checks; this avoids unreliable embedded PDF behavior on mobile.
 - Derive the All Skills list from category data with duplicate names removed; this keeps the overview synchronized with editable specialization lists.
 - Use the shared hydration-safe reduced-motion hook for portfolio animation decisions; identical first-render values prevent server/client attribute mismatches.
+- Render language cards from numeric proficiency data in the dedicated languages module; viewport-triggered progress animations keep editable values separate from presentation.

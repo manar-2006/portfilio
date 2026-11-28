@@ -24,6 +24,7 @@ export interface ProfessionalDocument { id: string; title: string; recipient: st
 export interface Project { name: string; repository: string; image: string; description: string; technologies: string[]; contribution: string; demo: string }
 export interface Experience { title: string; organization: string; period: string; description: string }
 export interface SkillCategory { title: string; skills: string[] }
+export interface Language { name: string; proficiency: number; monogram: string }
 export const portfolio = {
  personal: { name: 'Manar Nadji', brand: 'Manar.Nadji', firstName: 'Manar', lastName: 'Nadji', profile: profile.url, headline: 'Artificial Intelligence Student Engineer & Front-End Developer', eyebrow: 'BUILDING INTELLIGENT & MEANINGFUL DIGITAL EXPERIENCES', introduction: 'I combine machine learning, data science and interface design to build modern, responsive and user-friendly digital experiences.', titles: ['AI Enthusiast', 'Front-End Developer', 'UI/UX Designer', 'Machine Learning Enthusiast'], location: "M’sila / Béjaïa, Algeria", email: 'm_nadji@estin.dz', phone: '+213661857720', github: 'https://github.com/manar-2006', linkedin: 'https://www.linkedin.com/in/manar-nadji-572774289/' },
  navigation: ['About', 'Education', 'Skills', 'Experience', 'Certificates', 'Projects', 'CV', 'Contact'],
@@ -71,7 +72,8 @@ export const portfolio = {
  {name:'Acadimy AI',repository:'https://github.com/manar-2006/acadimy-ai',image:'/images/projects/acadimy-ai.png',description:'',technologies:[],contribution:'',demo:''},
  ] satisfies Project[],
  cv: { title: 'My curriculum vitae', path:'/documents/cv/Manar_Nadji_CV.pdf', external:'', unavailable:'My CV is being prepared. In the meantime, let’s connect to discuss my background and interests.' },
- languages: [{name:'Arabic',level:''},{name:'French',level:''},{name:'English',level:''}],
+ languages: [{name:'Arabic',proficiency:100,monogram:'ع'},{name:'French',proficiency:80,monogram:'Fr'},{name:'English',proficiency:75,monogram:'En'}] satisfies Language[],
+ languagesHeading: 'Languages',
  copy: { missingDetails:'Details to be confirmed', missingResponsibilities:'Responsibilities to be added', missingLevel:'Level to be added', mailNotice:'Please review and send the draft in your email application. This website has not sent your message. If no application opened, email m_nadji@estin.dz directly.', copyright:'© 2026 Manar Nadji. All rights reserved.', headings: { about:'A curious mind. A creative approach.', education:'Learning with purpose.', skills:'My technical toolkit.', experience:'Growing through experience.', certificates:'Turning curiosity into knowledge.', projects:'Ideas, brought to life.', cv:'A closer look at my journey.', contact:'Let’s build something meaningful.' } },
 };
 export function createContactMailto(fields: {name:string;email:string;subject:string;message:string}) {
